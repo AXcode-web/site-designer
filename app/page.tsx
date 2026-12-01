@@ -2,6 +2,7 @@ import Header from "./components/Header";
 import ProjectCard from "./components/ProjectCard";
 import ContactSection from "./components/ContactSection";
 import Footer from "./components/Footer";
+import DigitalProductCard from "./components/DigitalProductCard";
 
 type ServiceCardProps = {
   number: string;
@@ -159,10 +160,43 @@ export default function Home() {
 </section>
 
 
-        <section id="loja" className="content-section">
-          <span className="section-label">LOJA DIGITAL</span>
-          <h2>Recursos para facilitar sua criação.</h2>
-        </section>
+        
+<section id="loja" className="content-section shop-section">
+  <span className="section-label">LOJA DIGITAL</span>
+
+  <div className="shop-heading">
+    <h2>Recursos criativos para sua marca.</h2>
+
+    <p>
+      Materiais práticos para facilitar sua rotina
+      e deixar suas ideias ainda mais profissionais.
+    </p>
+  </div>
+
+  <div className="digital-products-grid">
+    <DigitalProductCard
+      number="01"
+      category="REDES SOCIAIS"
+      title="Templates para Instagram"
+      description="Modelos editáveis para criar publicações com mais personalidade."
+    />
+
+    <DigitalProductCard
+      number="02"
+      category="IDENTIDADE VISUAL"
+      title="Kit para sua marca"
+      description="Recursos para organizar e apresentar a identidade visual do seu negócio."
+    />
+
+    <DigitalProductCard
+      number="03"
+      category="ORGANIZAÇÃO"
+      title="Planner criativo"
+      description="Um material para planejar conteúdos e organizar suas ideias."
+    />
+  </div>
+</section>
+
         <ContactSection />
       </main>
       <Footer />
