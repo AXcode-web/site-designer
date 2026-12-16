@@ -1,4 +1,3 @@
-
 # Site Designer
 
 Site de portfólio e loja digital para designer, desenvolvido com Next.js, React e TypeScript como projeto de aprendizado.
@@ -15,7 +14,9 @@ Este projeto tem como objetivo desenvolver um site profissional para apresentar 
 - Tailwind CSS
 - Git e GitHub
 
-## Funcionalidades planejadas
+## Escopo do projeto
+
+Projeto em desenvolvimento. O escopo previsto inclui:
 
 - Apresentação da designer
 - Página de serviços
@@ -25,6 +26,13 @@ Este projeto tem como objetivo desenvolver um site profissional para apresentar 
 - Integração com APIs
 
 ## Como executar o projeto
+
+Clone o repositório:
+
+```bash
+git clone https://github.com/AXcode-web/site-designer.git
+cd site-designer
+```
 
 Instale as dependências:
 
