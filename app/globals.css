@@ -159,6 +159,7 @@ section p {
 
 /* Responsividade */
 
+
 @media (max-width: 600px) {
   .site-header {
     flex-direction: row;
@@ -171,7 +172,7 @@ section p {
   }
 
   .site-header nav {
-    display: none;
+    display: flex;
     position: absolute;
     top: 100%;
     left: 0;
@@ -182,10 +183,23 @@ section p {
     flex-direction: column;
     align-items: center;
     gap: 22px;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    pointer-events: none;
+
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease,
+      visibility 0.3s ease;
   }
 
   .site-header nav.nav-open {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
   }
 
   .site-header nav a {
@@ -200,6 +214,7 @@ section p {
     padding: 30px 20px;
   }
 }
+
 
 .site-main {
   padding: 30px 20px;

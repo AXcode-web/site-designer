@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 export default function Header() {
   const [menuAberto, setMenuAberto] = useState(false);
   const botaoMenuRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
   function fecharMenu() {
     setMenuAberto(false);
@@ -33,7 +34,7 @@ export default function Header() {
   useEffect(() => {
     function verificarTamanhoTela() {
       if (window.innerWidth > 600) {
-        setMenuAberto(false);
+        fecharMenu();
       }
     }
 
@@ -44,8 +45,28 @@ export default function Header() {
     };
   }, []);
 
+  // Fecha o menu ao clicar fora do cabeçalho
+  useEffect(() => {
+    if (!menuAberto) return;
+
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        headerRef.current &&
+        !headerRef.current.contains(event.target as Node)
+      ) {
+        fecharMenu();
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [menuAberto]);
+
   return (
-    <header className="site-header">
+    <header className="site-header" ref={headerRef}>
       <h1>Site Designer</h1>
 
       <button
