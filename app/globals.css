@@ -404,39 +404,20 @@ section p {
 
 /* Responsividade para celulares */
 
-@media (max-width: 800px) {
-  .site-main>.hero-section {
-    grid-template-columns: 1fr;
-    gap: 20px;
-    padding: 60px 0;
-  }
-
-  .hero-visual {
-    min-height: 420px;
-  }
-
-  .visual-note {
-    right: 10%;
-  }
-
-  .content-section {
-    padding: 60px 0;
-  }
-}
-
 @media (max-width: 480px) {
   .hero-section h2 {
-    font-size: 42px;
+    font-size: clamp(34px, 9vw, 42px);
+    line-height: 1.12;
     letter-spacing: -1.5px;
   }
 
   .visual-circle {
-    width: 290px;
-    height: 290px;
+    width: min(290px, 80vw);
+    height: min(290px, 80vw);
   }
 
   .visual-card {
-    width: 250px;
+    width: min(250px, 72vw);
     height: 340px;
   }
 
@@ -844,6 +825,49 @@ section p {
 /* Responsividade */
 
 @media (max-width: 800px) {
+
+  /* Hero - Apresentação principal */
+  .site-main>.hero-section {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    min-height: auto;
+    padding: 50px 0 30px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-label {
+    margin-bottom: 18px;
+  }
+
+  .hero-section p {
+    font-size: 16px;
+    line-height: 1.7;
+    margin: 22px 0;
+  }
+
+  .hero-button {
+    gap: 18px;
+    padding: 15px 20px;
+  }
+
+  .hero-visual {
+    min-height: 400px;
+  }
+
+  .visual-note {
+    right: 10%;
+    bottom: 20px;
+  }
+
+  /* Outras seções */
+  .content-section {
+    padding: 60px 0;
+  }
+
+  /* Footer - Rodapé */
   .site-footer {
     flex-direction: column;
     text-align: center;
