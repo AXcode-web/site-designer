@@ -1202,6 +1202,7 @@ section p {
     transition: none !important;
   }
 }
+
 /* ==========================================
    RESPONSIVIDADE GERAL DO SITE
    Celulares, tablets e desktops
@@ -1230,7 +1231,7 @@ img {
   padding: 30px 24px;
 }
 
-.site-main > section {
+.site-main>section {
   min-width: 0;
 }
 
@@ -1272,8 +1273,10 @@ img {
    HERO
 ========================================== */
 
-.site-main > .hero-section {
+.site-main>.hero-section {
+  display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
   gap: clamp(30px, 5vw, 60px);
   min-height: 600px;
 }
@@ -1389,7 +1392,7 @@ img {
   gap: 12px;
 }
 
-.project-info > div {
+.project-info>div {
   min-width: 0;
 }
 
@@ -1482,7 +1485,7 @@ img {
 
   /* Hero */
 
-  .site-main > .hero-section {
+  .site-main>.hero-section {
     grid-template-columns: 1fr;
     gap: 20px;
     min-height: auto;
@@ -1561,7 +1564,7 @@ img {
 
   /* Hero */
 
-  .site-main > .hero-section {
+  .site-main>.hero-section {
     gap: 5px;
     padding: 40px 0 20px;
   }
@@ -1849,5 +1852,24 @@ img {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================
+   CORREÇÃO DO LAYOUT HERO
+========================================== */
+
+.site-main>section:first-child.hero-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(30px, 5vw, 60px);
+}
+
+/* Tablets e celulares */
+
+@media (max-width: 900px) {
+  .site-main>section:first-child.hero-section {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
