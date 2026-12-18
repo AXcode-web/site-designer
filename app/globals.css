@@ -401,10 +401,7 @@ section p {
   border: 1px solid rgba(58, 30, 91, 0.12);
   border-radius: 8px;
 
-  transition:
-    transform 0.3s ease,
-    background 0.3s ease,
-    box-shadow 0.3s ease;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
 }
 
 .service-number {
@@ -518,6 +515,7 @@ section p {
 
 .project-card {
   min-width: 0;
+  transition: transform 0.35s ease;
 }
 
 .project-image {
@@ -822,12 +820,14 @@ section p {
   background: white;
   border: 1px solid rgba(58, 30, 91, 0.12);
   border-radius: 16px;
-  transition: transform 0.25s ease;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
 .digital-product-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(58, 30, 91, 0.12);
 }
+
 
 .product-card-top {
   display: flex;
@@ -1041,4 +1041,43 @@ section p {
 
 .visual-note {
   color: var(--color-purple);
+}
+/* Animação de entrada ao rolar a página */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respeita a preferência por movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+@media (hover: hover) {
+  .project-card:hover {
+    transform: translateY(-6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .project-card,
+  .digital-product-card {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .project-image img {
+    transition: none !important;
+  }
 }
