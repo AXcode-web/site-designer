@@ -104,6 +104,15 @@ a {
   transform: translateY(-8px) rotate(-45deg);
 }
 
+/* Acessibilidade: indicador de foco pelo teclado */
+
+.menu-toggle:focus-visible,
+.site-header nav a:focus-visible {
+  outline: 3px solid var(--color-yellow) !important;
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
 /* Links e conteúdo */
 
 .site-main {
